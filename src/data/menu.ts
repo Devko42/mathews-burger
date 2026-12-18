@@ -9,21 +9,27 @@ export interface MenuItem {
 }
 
 export const BUSINESS_INFO = {
-  name: "Mathew's Burger",
-  tagline: "Sabores que sorprenden",
-  subTagline: "Recetas con sello propio • Hecho pensando en ti",
+  name: "MATHEW'S BURGER",
+  displayName: "Mathew's Burger",
+  cityShort: "VÉLEZ",
+  city: "Vélez, Santander",
+  address: "Vélez, Santander (Domicilios y sede local)",
+  hoursShort: "Mar–Dom · 5:00 p.m. – 11:00 p.m.",
+  hoursDetail: "Martes a Domingo · 5:00 p.m. – 11:00 p.m.",
+  hoursSub: "Hamburguesas artesanales, Papas Mathews y domicilios rápidos.",
   motto: "Toda la Gloria es para Dios",
   since: "2018",
-  city: "Vélez, Santander",
   whatsappNumber: "573164555625",
   whatsappDisplay: "+57 316 455 5625",
   instagramHandle: "@mathewsburger_velez",
   instagramUrl: "https://www.instagram.com/mathewsburger_velez/",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mathews+Burger+Velez+Santander",
+  mapsEmbedUrl: "https://www.google.com/maps?q=Velez,+Santander,+Colombia&output=embed",
   dcrStudioWhatsapp: "https://wa.me/573000000000?text=Hola%20DCR%20Studio%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio",
 };
 
 export const CATEGORIES = [
-  { id: 'todos', label: 'Todo el Menú' },
+  { id: 'todos', label: 'Toda la Carta' },
   { id: 'hamburguesas', label: 'Hamburguesas' },
   { id: 'papas', label: 'Papas Mathews' },
   { id: 'especiales', label: 'Perros & Especiales' },
@@ -130,8 +136,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Gaseosa / Soda Personal',
     category: 'bebidas',
     price: 4500,
-    description:
-      'Coca-Cola, Sprite, Premio o agua con gas bien fría.',
+    description: 'Coca-Cola, Sprite, Premio o agua con gas bien fría.',
     image:
       'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',
   },
@@ -140,8 +145,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Porción de Papas a la Francesa',
     category: 'bebidas',
     price: 7000,
-    description:
-      'Papas doradas y crocantes con sal de ajo y salsa tártara de la casa.',
+    description: 'Papas doradas y crocantes con sal de ajo y salsa tártara de la casa.',
     image:
       'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80',
   },

@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import MenuSection from '../components/MenuSection.astro';
 import AboutSection from '../components/AboutSection.astro';
+import ReservationSection from '../components/ReservationSection.astro';
 import LocationSection from '../components/LocationSection.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
@@ -16,6 +17,7 @@ import Footer from '../components/Footer.astro';
     <Hero />
     <MenuSection />
     <AboutSection />
+    <ReservationSection />
     <LocationSection />
   </main>
   <Footer />
@@ -30,7 +32,7 @@ import Footer from '../components/Footer.astro';
       qty: number;
     }
 
-    const STORAGE_KEY = 'mathews_burger_cart_v1';
+    const STORAGE_KEY = 'mathews_burger_cart_v2';
     let cart: CartItem[] = [];
 
     try {
@@ -80,7 +82,6 @@ import Footer from '../components/Footer.astro';
       if (navCountEl) navCountEl.textContent = String(totalItems);
       if (cartTotalEl) cartTotalEl.textContent = formatCOP(totalPrice);
 
-      // Sincronizar contadores en las tarjetas del menú
       document.querySelectorAll<HTMLElement>('[data-qty-for]').forEach((el) => {
         const id = el.dataset.qtyFor;
         const found = cart.find((c) => c.id === id);
@@ -92,7 +93,7 @@ import Footer from '../components/Footer.astro';
       if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
           <p class="text-sm text-neutral-500 text-center py-12">
-            Tu pedido está vacío. Agrega tus hamburguesas o Papas Mathews favoritas desde el menú.
+            Tu pedido está vacío. Agrega tus hamburguesas o Papas Mathews favoritas desde la carta.
           </p>
         `;
         return;
@@ -154,7 +155,6 @@ import Footer from '../components/Footer.astro';
       renderCart();
     }
 
-    // Eventos de botones en tarjetas del menú
     document.querySelectorAll<HTMLButtonElement>('.add-item-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         addItem(btn.dataset.id!, btn.dataset.name!, Number(btn.dataset.price!));
@@ -174,7 +174,7 @@ import Footer from '../components/Footer.astro';
       btn.addEventListener('click', () => updateQty(btn.dataset.id!, -1));
     });
 
-    // Filtros de categoría
+    // Filtros
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
     const menuCards = document.querySelectorAll<HTMLElement>('.menu-card');
 
@@ -199,7 +199,7 @@ import Footer from '../components/Footer.astro';
       });
     });
 
-    // Abrir / Cerrar / Vaciar carrito
+    // Carrito
     document.getElementById('open-cart-btn')?.addEventListener('click', openCart);
     document.getElementById('close-cart-btn')?.addEventListener('click', closeCart);
     cartOverlay?.addEventListener('click', closeCart);
@@ -210,7 +210,6 @@ import Footer from '../components/Footer.astro';
       renderCart();
     });
 
-    // Enviar pedido formateado por WhatsApp
     document.getElementById('send-whatsapp-btn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
       const phone = btn.dataset.phone || '573164555625';
@@ -229,18 +228,43 @@ import Footer from '../components/Footer.astro';
       );
       const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
-let msg = `Hola *Mathew's Burger* 🍔, quiero hacer el siguiente pedido:\n\n`;
+      let msg = `Hola *Mathew's Burger* 🍔, quiero hacer el siguiente pedido:\n\n`;
       msg += lines.join('\n');
       msg += `\n\n*Total estimado:* ${formatCOP(total)}`;
       msg += `\n*Modalidad:* ${delivery}`;
       if (name) msg += `\n*Nombre:* ${name}`;
       if (address) msg += `\n*Dirección / Notas:* ${address}`;
 
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     });
 
-    // Animaciones de entrada de tarjetas al hacer scroll
+    // Formulario de Reservas por WhatsApp
+    const resForm = document.getElementById('reservation-form') as HTMLFormElement | null;
+    const resDateInput = document.getElementById('res-date') as HTMLInputElement | null;
+    if (resDateInput && !resDateInput.value) {
+      resDateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    resForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = resForm.dataset.phone || '573164555625';
+      const name = (document.getElementById('res-name') as HTMLInputElement)?.value.trim();
+      const guests = (document.getElementById('res-guests') as HTMLSelectElement)?.value;
+      const date = (document.getElementById('res-date') as HTMLInputElement)?.value;
+      const time = (document.getElementById('res-time') as HTMLInputElement)?.value;
+      const notes = (document.getElementById('res-notes') as HTMLInputElement)?.value.trim();
+
+      let msg = `Hola *Mathew's Burger* 🍔, quiero reservar una mesa:\n\n`;
+      msg += `• *Nombre:* ${name}\n`;
+      msg += `• *Personas:* ${guests}\n`;
+      msg += `• *Fecha:* ${date}\n`;
+      msg += `• *Hora aproximada:* ${time}`;
+      if (notes) msg += `\n• *Nota:* ${notes}`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // Animaciones de entrada al hacer scroll
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -255,7 +279,6 @@ let msg = `Hola *Mathew's Burger* 🍔, quiero hacer el siguiente pedido:\n\n`;
 
     document.querySelectorAll('.reveal-card').forEach((el) => observer.observe(el));
 
-    // Render inicial
     renderCart();
   </script>
 </Layout>

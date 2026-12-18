@@ -2,23 +2,20 @@
 import { BUSINESS_INFO } from '../data/menu';
 ---
 
-<!-- Overlay -->
 <div
   id="cart-overlay"
   class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"
   aria-hidden="true"
 ></div>
 
-<!-- Drawer -->
 <aside
   id="cart-drawer"
   class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#111111] border-l border-brand-gold/20 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col"
   aria-label="Carrito de pedido"
 >
-  <!-- Header -->
   <div class="p-5 border-b border-white/10 flex items-center justify-between">
     <div>
-      <h2 class="font-display text-3xl tracking-wide text-white">TU PEDIDO</h2>
+      <h2 class="font-serif font-bold text-2xl text-white">Mi Pedido</h2>
       <p class="text-xs text-neutral-400">Agrega varios platos y envía por WhatsApp</p>
     </div>
     <button
@@ -31,14 +28,12 @@ import { BUSINESS_INFO } from '../data/menu';
     </button>
   </div>
 
-  <!-- Lista de productos -->
   <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
     <p class="text-sm text-neutral-500 text-center py-12">
-      Tu pedido está vacío. Agrega tus hamburguesas o Papas Mathews favoritas desde el menú.
+      Tu pedido está vacío. Agrega tus hamburguesas o Papas Mathews favoritas desde la carta.
     </p>
   </div>
 
-  <!-- Formulario y envío -->
   <div class="p-5 border-t border-white/10 bg-black/60 space-y-4">
     <div class="grid grid-cols-2 gap-2">
       <input
@@ -81,7 +76,7 @@ import { BUSINESS_INFO } from '../data/menu';
         id="send-whatsapp-btn"
         type="button"
         data-phone={BUSINESS_INFO.whatsappNumber}
-        class="flex-1 bg-brand-gold hover:bg-brand-amber text-black font-extrabold py-3.5 px-5 rounded-xl text-sm uppercase tracking-wide transition-all shadow-lg shadow-brand-gold/20 active:scale-[0.98]"
+        class="flex-1 bg-brand-gold hover:bg-brand-yellow text-black font-bold py-3.5 px-5 rounded-xl text-sm transition-all shadow-lg shadow-brand-gold/20 active:scale-[0.98]"
       >
         Enviar Pedido por WhatsApp
       </button>

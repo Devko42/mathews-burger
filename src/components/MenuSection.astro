@@ -9,22 +9,21 @@ const formatCOP = (value: number) =>
   }).format(value);
 ---
 
-<section id="menu" class="relative py-20 px-4 sm:px-6">
+<section id="carta" class="relative py-20 px-4 sm:px-6 border-t border-white/5 bg-[#0A0A0A]/80">
   <div class="max-w-6xl mx-auto">
-    <!-- Encabezado -->
     <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-      <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-gold">
-        Carta Digital Interactiva
+      <span class="text-xs font-bold uppercase tracking-[0.24em] text-brand-gold">
+        Nuestra Carta
       </span>
-      <h2 class="font-display text-5xl sm:text-6xl tracking-wide text-white">
-        NUESTRO <span class="text-gold-gradient">MENÚ</span>
+      <h2 class="font-serif font-bold text-4xl sm:text-5xl text-white">
+        Arma tu pedido a tu gusto
       </h2>
       <p class="text-neutral-400 text-sm sm:text-base">
-        Selecciona todos los platos y bebidas que quieras agregar a tu pedido. Cuando estés listo, envíalo en un solo mensaje por WhatsApp.
+        Agrega varios platos y bebidas con los botones y envía tu pedido completo en un solo mensaje por WhatsApp.
       </p>
     </div>
 
-    <!-- Filtros de categoría -->
+    <!-- Filtros -->
     <div class="flex flex-wrap justify-center gap-2.5 mb-12" role="tablist" aria-label="Categorías del menú">
       {CATEGORIES.map((cat, idx) => (
         <button
@@ -48,9 +47,8 @@ const formatCOP = (value: number) =>
         <article
           data-category={item.category}
           data-item-id={item.id}
-          class="menu-card reveal-card group flex flex-col bg-brand-card/90 backdrop-blur-md border border-white/10 hover:border-brand-gold/45 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40"
+          class="menu-card reveal-card group flex flex-col bg-brand-card/95 border border-white/10 hover:border-brand-gold/45 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40"
         >
-          <!-- Imagen -->
           <div class="relative h-52 overflow-hidden bg-neutral-900">
             <img
               src={item.image}
@@ -61,17 +59,16 @@ const formatCOP = (value: number) =>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
 
             {item.badge && (
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-gold text-black text-[11px] font-extrabold uppercase tracking-wider shadow-md">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-gold text-black text-[11px] font-extrabold uppercase tracking-wider">
                 {item.badge}
               </span>
             )}
 
-            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 border border-brand-gold/30 text-brand-gold font-extrabold text-sm">
+            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 border border-brand-gold/30 text-brand-yellow font-extrabold text-sm">
               {formatCOP(item.price)}
             </span>
           </div>
 
-          <!-- Contenido -->
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div>
               <h3 class="font-serif font-bold text-xl text-white group-hover:text-brand-gold transition-colors">
@@ -82,7 +79,6 @@ const formatCOP = (value: number) =>
               </p>
             </div>
 
-            <!-- Selector multi-item igual que en La Colonial -->
             <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
               <div class="flex items-center bg-black/60 border border-white/10 rounded-full p-1">
                 <button
@@ -111,7 +107,7 @@ const formatCOP = (value: number) =>
 
               <button
                 type="button"
-                class="add-item-btn flex-1 bg-brand-gold hover:bg-brand-amber text-black font-extrabold text-xs uppercase tracking-wider py-2.5 px-4 rounded-full transition-all active:scale-95"
+                class="add-item-btn flex-1 bg-brand-gold hover:bg-brand-yellow text-black font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-full transition-all active:scale-95"
                 data-id={item.id}
                 data-name={item.name}
                 data-price={item.price}

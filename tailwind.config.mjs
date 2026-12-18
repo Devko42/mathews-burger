@@ -5,17 +5,16 @@ export default {
     extend: {
       colors: {
         brand: {
-          gold: '#FACC15',
-          amber: '#EAB308',
-          deep: '#CA8A04',
-          olive: '#363A14',
+          gold: '#F59E0B',
+          yellow: '#FACC15',
+          amber: '#D97706',
           dark: '#0A0A0A',
-          card: '#141414',
+          surface: '#121212',
+          card: '#161616',
         },
       },
       fontFamily: {
-        display: ['"Bebas Neue"', 'sans-serif'],
-        serif: ['"Playfair Display"', 'serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
     },
