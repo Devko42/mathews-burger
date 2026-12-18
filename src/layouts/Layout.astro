@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Mathew's Burger | Comidas Rápidas en Vélez, Santander",
+  description = "Hamburguesas artesanales, Papas Mathews y recetas con sello propio en Vélez, Santander. Desde 2018. Pide fácil por WhatsApp.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-brand-dark text-neutral-100 antialiased selection:bg-brand-gold selection:text-black">
+    <!-- Barra de progreso de scroll -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Fondo dinámico con blur progresivo al hacer scroll -->
+    <div id="fondo-blur-scroll" class="fondo-parallax" aria-hidden="true"></div>
+    <div class="fondo-overlay" aria-hidden="true"></div>
+
+    <slot />
+
+    <script>
+      // Efecto parallax + blur progresivo al hacer scroll + barra de progreso
+      const bg = document.getElementById('fondo-blur-scroll');
+      const progressBar = document.getElementById('scroll-progress');
+
+      function updateScrollEffects() {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
+
+        if (progressBar) {
+          progressBar.style.width = `${progress * 100}%`;
+        }
+
+        if (bg) {
+          const blurPx = Math.min(scrollY / 90, 10);
+          const translateY = Math.min(scrollY * 0.08, 60);
+          bg.style.filter = `blur(${blurPx.toFixed(1)}px) brightness(0.65)`;
+          bg.style.transform = `scale(1.1) translateY(-${translateY.toFixed(1)}px)`;
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      window.addEventListener('resize', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+    </script>
+  </body>
+</html>

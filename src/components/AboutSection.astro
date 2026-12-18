@@ -1,0 +1,37 @@
+---
+import { BUSINESS_INFO } from '../data/menu';
+---
+
+<section id="nosotros" class="py-20 px-4 sm:px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+    <div class="reveal-card bg-brand-card/85 backdrop-blur-md border border-white/10 rounded-2xl p-7 space-y-3">
+      <div class="w-12 h-12 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-2xl">
+        🍔
+      </div>
+      <h3 class="font-serif font-bold text-xl text-white">Recetas con Sello Propio</h3>
+      <p class="text-sm text-neutral-400 leading-relaxed">
+        Desde {BUSINESS_INFO.since} perfeccionamos nuestras carnes, salsas artesanales y las famosas Papas Mathews para ofrecerte un sabor inconfundible en Vélez.
+      </p>
+    </div>
+
+    <div class="reveal-card bg-brand-card/85 backdrop-blur-md border border-white/10 rounded-2xl p-7 space-y-3">
+      <div class="w-12 h-12 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-2xl">
+        🔥
+      </div>
+      <h3 class="font-serif font-bold text-xl text-white">Hecho Pensando en Ti</h3>
+      <p class="text-sm text-neutral-400 leading-relaxed">
+        Preparamos cada pedido al momento con ingredientes frescos, porciones generosas y queso realmente gratinado para que disfrutes en familia o con amigos.
+      </p>
+    </div>
+
+    <div class="reveal-card bg-brand-card/85 backdrop-blur-md border border-white/10 rounded-2xl p-7 space-y-3">
+      <div class="w-12 h-12 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-2xl">
+        👑
+      </div>
+      <h3 class="font-serif font-bold text-xl text-white">{BUSINESS_INFO.motto}</h3>
+      <p class="text-sm text-neutral-400 leading-relaxed">
+        Más que comida rápida, somos un espacio cálido en el corazón de {BUSINESS_INFO.city} donde cada visita se convierte en un gran momento.
+      </p>
+    </div>
+  </div>
+</section>

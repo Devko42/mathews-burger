@@ -1,0 +1,30 @@
+---
+import { BUSINESS_INFO } from '../data/menu';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-black/80 py-10 px-4 sm:px-6 text-center">
+  <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
+    <div class="flex items-center gap-3">
+      <img src="/images/logo.png" alt={BUSINESS_INFO.name} class="w-10 h-10 rounded-full" />
+      <span class="font-serif font-bold text-lg text-gold-gradient">{BUSINESS_INFO.name}</span>
+    </div>
+
+    <p class="text-xs text-neutral-400">
+      {BUSINESS_INFO.tagline} • {BUSINESS_INFO.motto} • {BUSINESS_INFO.city}
+    </p>
+
+    <div class="text-xs text-neutral-500 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 pt-2">
+      <span>© {year} {BUSINESS_INFO.name}. Todos los derechos reservados.</span>
+      <span class="hidden sm:inline text-neutral-700">|</span>
+      <a
+        href={BUSINESS_INFO.dcrStudioWhatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-neutral-400 hover:text-brand-gold transition-colors font-medium"
+      >
+        Desarrollado por <span class="text-brand-gold font-semibold">DCR Studio</span>
+      </a>
+    </div>
+  </div>
+</footer>
